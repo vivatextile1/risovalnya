@@ -7,4 +7,7 @@ self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.
  if(new URL(q.url).pathname.startsWith('/chitalochka'))return;
  if(new URL(q.url).pathname.startsWith('/chitalochka'))return;
  if(new URL(q.url).pathname.startsWith('/chitalochka'))return;
+ if(new URL(q.url).pathname.startsWith('/chitalochka'))return;
+ if(new URL(q.url).pathname.startsWith('/chitalochka'))return;
+ if(new URL(q.url).pathname.startsWith('/chitalochka'))return;
  e.respondWith(fetch(q).then(r=>{if(r.ok&&!r.redirected){const k=r.clone();caches.open(C).then(c=>c.put(q,k))}return r}).catch(async()=>await caches.match(q)||(q.mode==='navigate'?caches.match('./'):Response.error())))});

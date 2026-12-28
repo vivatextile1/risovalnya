@@ -24,15 +24,18 @@ main{max-width:620px;margin:auto;padding:14px 18px;display:grid;gap:16px;align-c
 .pap{background:var(--pap);color:var(--pi);border-radius:24px;box-shadow:0 6px 0 #0002}
 .st{fill:var(--star);stroke:#12304a;stroke-width:2;stroke-linejoin:round;width:1.25em;height:1.25em;vertical-align:-.24em;flex:none}
 .art{display:block;width:100%;fill:none;stroke:#12304a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pet{display:block;width:100%;fill:none;stroke:#12304a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.jump .hop{animation:jm .5s}@keyframes jm{30%{transform:translateY(-22px)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}}
 .art .s{fill:#fff}.art .k{fill:#12304a;stroke:none}.art .w{fill:#fff;stroke:none}.art .t{fill:var(--c,#58b7ea);opacity:.55;stroke:none}.art .d{fill:#12304a;opacity:.75;stroke:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.cnt{font-size:24px;font-weight:900;display:flex;gap:6px;align-items:center;white-space:nowrap}
-#hero{position:relative;padding-top:112px;margin-top:4px}
-#hero .art{position:absolute;width:210px;left:50%;top:-34px;translate:-50% 0;--c:#ffcf33}
+.cnt{font-size:24px;font-weight:900;display:flex;gap:6px;align-items:center;white-space:nowrap;flex:none}
+#hero{position:relative;padding-top:118px;margin-top:4px}
+#owl{position:absolute;width:190px;left:50%;top:-14px;translate:-50% 0;background:none;padding:0}
 #hero .pap{position:relative;padding:22px 20px 20px;display:grid;gap:14px;text-align:center}
 #hero .pap::before,#hero .pap::after{content:"";position:absolute;inset:0;background:#fff;border-radius:24px;z-index:-1;transform:rotate(2.4deg);box-shadow:0 4px 0 #0002}
 #hero .pap::after{transform:rotate(-2deg)}#hero{isolation:isolate}
@@ -41,11 +44,11 @@ main{max-width:620px;margin:auto;padding:14px 18px;display:grid;gap:16px;align-c
 .seg button{text-align:left;padding:10px 14px;line-height:1.15}.seg small{display:block;font-size:14px;font-weight:600}
 .seg [aria-pressed=true]{background:#fff;color:#12304a;box-shadow:inset 0 0 0 4px var(--star)}
 nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{flex:1;max-width:190px;background:none;min-height:54px}nav [aria-current=page]{background:#fff;color:#12304a}
+nav button{flex:1 1 auto;max-width:170px;background:none;min-height:54px;padding-inline:8px;font-size:clamp(15px,4.2vw,18px)}nav [aria-current=page]{background:#fff;color:#12304a}
 </style>
 <main id="home">
  <div class="top"><h1>Читалочка</h1><div class="cnt"><span class="nst">0</span><svg class="st"><use href="#s"/></svg></div></div>
- <section id="hero"><div id="owl"></div><div class="pap"><h2 id="hi">Прочитаем 10 карточек?</h2><div id="goal"></div><p id="hi2"></p><button class="go" id="start">Читать!</button></div></section>
+ <section id="hero"><button id="owl" aria-label="К совёнку"></button><div class="pap"><h2 id="hi">Прочитаем 10 карточек?</h2><div id="goal"></div><p id="hi2"></p><button class="go" id="start">Читать!</button></div></section>
  <div class="seg" id="lev" role="group" aria-label="Какие карточки"></div>
  <button id="toMin" style="min-height:58px">Проверка на минуту, как в школе</button>
 </main>
@@ -82,7 +85,7 @@ nav button{flex:1;max-width:190px;background:none;min-height:54px}nav [aria-curr
 #gift .stk{width:min(240px,70vw)}
 .two{display:grid;gap:10px}
 </style>
-<main id="res" hidden><h1 id="rT"></h1><div class="pap"><div class="big3"><div><b id="rS"></b>звёздочек</div><div><b id="rW"></b>слов в минуту</div></div><p id="rM"></p><div id="gift"></div></div><div class="two"><button class="go" id="again">Прочитать эти же ещё раз</button><button id="fresh" style="min-height:56px">Новые карточки</button></div></main>
+<main id="res" hidden><h1 id="rT"></h1><div class="pap"><div class="big3"><div><b id="rS"></b>звёздочек</div><div><b id="rW"></b>слов в минуту</div></div><p id="rM"></p><div id="gift"></div></div><div class="two"><button class="go" id="again">Прочитать эти же ещё раз</button><button id="toPet" style="min-height:56px">Нарядить совёнка</button><button id="fresh" style="min-height:56px">Новые карточки</button></div></main>
 
 <style>
 #texts{display:grid;gap:10px}#texts button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#fff;color:#12304a;min-height:62px;font-size:20px}#texts small{font-size:15px;white-space:nowrap}
@@ -99,7 +102,20 @@ nav button{flex:1;max-width:190px;background:none;min-height:54px}nav [aria-curr
 #coll .stk{text-align:center;font-size:15px;line-height:1.15;color:#12304a;font-weight:800;padding-bottom:10px}
 #coll .lock{background:var(--deep);aspect-ratio:1/1.12;display:grid;place-items:center;font-size:44px;color:#fff8;border-radius:22px}
 </style>
-<main id="prize" hidden><div class="top"><h1>Мои наклейки</h1><div class="cnt"><span class="nst">0</span><svg class="st"><use href="#s"/></svg></div></div><p id="next"></p><div id="coll"></div></main>
+<style>
+#stage{position:relative;border-radius:26px;overflow:hidden;background:#d9effb;padding:0;width:min(100%,39vh,380px);margin:auto;display:block;box-shadow:0 6px 0 #0002}
+#sayP{font-weight:900;font-size:20px;text-align:center;min-height:1.4em}
+#buy{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}#buy .go{min-height:56px}
+#slots{display:flex;gap:8px;overflow-x:auto;margin-inline:-18px;padding:2px 18px;scrollbar-width:none}#slots button{flex:none}#slots [aria-pressed=true]{background:#fff;color:#12304a}
+#shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+#shop button{background:#fff;color:#12304a;padding:8px 6px;display:grid;gap:4px;align-content:start;justify-items:center;font-size:14px;line-height:1.12;border-radius:18px;min-height:132px}
+#shop .pet{height:64px;border-radius:10px}#shop b{margin-top:auto;font-size:16px;display:flex;gap:3px;align-items:center}
+#shop .on{box-shadow:inset 0 0 0 4px var(--star)}#shop .try{box-shadow:inset 0 0 0 4px #c9342a}
+#nm{font:900 24px Nunito,sans-serif;width:100%;min-height:50px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:6px 16px}
+</style>
+<main id="pet" hidden><div class="top"><input id="nm" maxlength="14" aria-label="Имя совёнка" placeholder="Как зовут совёнка?" autocomplete="off" enterkeyhint="done"><div class="cnt"><span class="nst">0</span><svg class="st"><use href="#s"/></svg></div></div><button id="stage" aria-label="Погладить совёнка"></button><p id="sayP" role="status"></p><div id="buy" hidden><button id="bNo">Не сейчас</button><button class="go" id="bYes"></button></div><div id="slots" role="group" aria-label="Что надеть"></div><div id="shop"></div></main>
+
+<main id="prize" hidden><h1>Мои наклейки</h1><p id="next"></p><div id="coll"></div></main>
 
 <style>
 .row{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;font-size:16px;margin-block:7px}
@@ -110,15 +126,16 @@ nav button{flex:1;max-width:190px;background:none;min-height:54px}nav [aria-curr
 <main id="prog" hidden><h1>Успехи</h1><div class="pap"><div class="big3"><div><b id="pB"></b>лучший результат за минуту</div><div><b id="pC"></b><span id="pCt"></span></div></div></div><div class="pap"><h2>Карточки: слов в минуту</h2><div id="chart"></div></div><div class="pap"><h2>Проверка на минуту</h2><div id="mchart"></div></div>
 <div class="pap"><h2>Для родителей</h2><p>Пусть читает вслух, лучше 10 минут каждый день, чем час в выходной. Кнопка «Прочитать эти же ещё раз» особенно полезна: на второй раз слова уже знакомы, и ребёнок видит, что читает быстрее.</p><p>Скорость на карточках примерная, в неё входит и время на смахивание. С нормой из школы сравнивайте «Проверку на минуту».</p><p>Результаты хранятся только на этом телефоне.</p></div></main>
 
-<nav><button data-v="home">Читать</button><button data-v="prize">Наклейки</button><button data-v="prog">Успехи</button></nav>
+<nav><button data-v="home">Читать</button><button data-v="pet">Совёнок</button><button data-v="prize">Наклейки</button><button data-v="prog">Успехи</button></nav>
 <svg width="0" height="0" style="position:absolute"><symbol id="s" viewBox="0 0 40 40"><path d="M20 3L25.3 14.2L37.6 15.8L28.6 24.3L30.9 36.5L20 30.6L9.1 36.5L11.4 24.3L2.4 15.8L14.7 14.2Z"/></symbol></svg>
-<script src="data.js"></script><script src="stickers.js"></script>
+<script src="data.js"></script><script src="stickers.js"></script><script src="pet.js"></script>
 <script>{
 const $=i=>document.getElementById(i),COST=20,COL=['#ffd6e0','#ffe9a3','#c9f0d0','#cfe8ff','#e6dbff','#ffdcc2'],ids=Object.keys(STICK).filter(x=>x!=='sova');
-let S={stars:0,open:0,level:1,big:false,syl:false,avg:{},days:{},mins:[],seen:{},cards:0};
+let S={stars:0,open:0,level:1,big:false,syl:false,avg:{},days:{},mins:[],seen:{},cards:0,spent:0,own:[],on:{},name:''};
 try{S={...S,...JSON.parse(localStorage.getItem('chitalochka')||'{}')}}catch{}
 const keep=()=>{try{localStorage.setItem('chitalochka',JSON.stringify(S))}catch{}};
 const key=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const wallet=()=>S.stars-S.spent;
 const pl=(n,a,b,c)=>{const x=n%10,y=n%100;return x===1&&y!==11?a:x>1&&x<5&&(y<12||y>14)?b:c};
 const words=s=>s.split(/\s+/).filter(w=>/[а-яё]/i.test(w)).length;
 const art=(id,c)=>`<svg class="art" viewBox="0 0 400 400" style="--c:${c||'#58b7ea'}" aria-hidden="true">${STICK[id].s}</svg>`;
@@ -133,18 +150,19 @@ function syl(w){const c=[...w],v=c.map((x,i)=>V.test(x)?i:-1).filter(i=>i>=0),cu
  let o=[],s=0;for(const p of cut){o.push(w.slice(s,p));s=p}o.push(w.slice(s));return o}
 const paint=t=>{if(!S.syl)return`<div>${t}</div>`;let k=0;return'<div>'+t.split(' ').map(w=>{return syl(w).map(x=>`<span class="${k++%2?'b':'a'}">${x}</span>`).join('')}).join(' ')+'</div>'};
 let ac;const beep=(f,t=.12,d=0)=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.16,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch{}};
-const VIEWS=['home','play','res','min','prize','prog'];
+const VIEWS=['home','pet','play','res','min','prize','prog'];
 let lock=null;const awake=on=>{try{if(on)navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});else{lock?.release?.();lock=null}}catch{}};
 function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);document.querySelector('nav').hidden=v==='play';document.body.style.paddingBottom=v==='play'?0:'';
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
- if(v!=='min')stopMin();awake(v==='play'||v==='min');draw();scrollTo(0,0)}
+ if(v!=='min')stopMin();if(v==='pet'){trying=null;hello()}awake(v==='play'||v==='min');draw();scrollTo(0,0)}
 function draw(){
- document.querySelectorAll('.nst').forEach(e=>e.textContent=S.stars);
+ document.querySelectorAll('.nst').forEach(e=>e.textContent=S.stars-S.spent);
+ $('owl').innerHTML=pet({...S.on,bg:''});if(!$('pet').hidden)drawPet();
  const d=S.days[key()]||{n:0},n=Math.min(10,d.n);
  $('goal').innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
  $('hi').textContent=n===0?'Прочитаем 10 карточек?':n<10?`Ещё ${10-n}, и цель на сегодня готова`:'Цель на сегодня выполнена!';
  let st=0;for(let t=new Date(),i=0;i<400;i++,t.setDate(t.getDate()-1)){if((S.days[key(t)]||{}).n>=10)st++;else if(i)break}
- $('hi2').textContent=st>1?`Ты читаешь ${st} ${pl(st,'день','дня','дней')} подряд!`:n>=10?`Сегодня ты прочитала ${d.n} ${pl(d.n,'карточку','карточки','карточек')}.`:'Читай вслух, потом смахни карточку.';
+ $('hi2').textContent=st>1?`Ты читаешь ${st} ${pl(st,'день','дня','дней')} подряд!`:n>=10?`Сегодня ты прочитала ${d.n} ${pl(d.n,'карточку','карточки','карточек')}.`:S.name?S.name+' ждёт. Читай вслух, потом смахни карточку.':'Читай вслух, потом смахни карточку.';
  $('lev').innerHTML=LEVELS.map(([l,a,b])=>`<button data-l="${l}" aria-pressed="${S.level===l}">${a}<small>${b}</small></button>`).join('');
  const left=COST-S.stars%COST,due=Math.min(ids.length,S.stars/COST|0);
  $('next').textContent=S.open>=ids.length?'Ты собрала все наклейки!':due>S.open?'':`До новой наклейки ${left} ${pl(left,'звёздочка','звёздочки','звёздочек')}.`;
@@ -157,6 +175,29 @@ function draw(){
   $('chart').innerHTML=dd.length?dd.map(([k,w])=>`<div class="row"><span>${lab(k)}</span><i style="width:${w/mx*100}%">${w}</i></div>`).join(''):'<p>Здесь появятся столбики после первых карточек.</p>';
   $('mchart').innerHTML=m.length?m.slice(-10).reverse().map(x=>`<div class="row"><span>${lab(key(new Date(x.at)))}</span><i class="m" style="width:${x.w/mx*100}%">${x.w}</i></div>`).join(''):'<p>Пока ни одной проверки.</p>'}
  $('bBig').setAttribute('aria-pressed',S.big);$('bSyl').setAttribute('aria-pressed',S.syl)}
+/* ---------- совёнок ---------- */
+let slot='hat',trying=null;
+function hello(){const t=(S.days[key()]||{n:0}).n,w=wallet(),can=ITEMS.some(i=>!S.own.includes(i.id)&&i.c<=w);
+ $('sayP').textContent=t<1?'Почитаем сегодня вместе?':can?'Выбирай обновку!':'Ух, как здорово ты читаешь!'}
+function drawPet(){
+ const on={...S.on},h=new Date().getHours();if(trying)on[IT[trying].s]=trying;
+ $('stage').innerHTML=pet(on,h>=22||h<6);if(document.activeElement!==$('nm'))$('nm').value=S.name;
+ $('slots').innerHTML=SLOTS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===slot}">${n}</button>`).join('');
+ const vb=SLOTS.find(x=>x[0]===slot)[2];
+ $('shop').innerHTML=ITEMS.filter(i=>i.s===slot).map(i=>{const own=S.own.includes(i.id),w=S.on[i.s]===i.id;
+  return`<button data-i="${i.id}" class="${trying===i.id?'try':w?'on':''}" aria-pressed="${w}"><svg class="pet" viewBox="${vb}" aria-hidden="true">${i.b||''}${i.d}${i.f||''}</svg>${i.n}<b>${own?(w?'Надето':'Надеть'):i.c+star}</b></button>`}).join('');
+ $('buy').hidden=!trying;if(trying){const i=IT[trying],l=i.c-wallet();$('bYes').textContent=l>0?'Пойдём читать!':`Купить за ${i.c}`;$('sayP').textContent=l>0?`Не хватает: ${l} ${pl(l,'звёздочка','звёздочки','звёздочек')}.`:`${i.n}. Берём?`}}
+function jump(){const s=$('stage');s.classList.remove('jump');s.offsetWidth;s.classList.add('jump')}
+$('slots').onclick=e=>{const b=e.target.closest('[data-k]');if(b){slot=b.dataset.k;trying=null;const x=$('slots').scrollLeft;drawPet();$('slots').scrollLeft=x;hello()}};
+$('shop').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=IT[b.dataset.i],x=$('slots').scrollLeft;
+ if(S.own.includes(i.id)){trying=null;if(S.on[i.s]===i.id)delete S.on[i.s];else S.on[i.s]=i.id;keep();beep(620);hello();drawPet();jump()}
+ else{trying=trying===i.id?null:i.id;if(!trying)hello();drawPet();if($('stage').getBoundingClientRect().top<0)scrollTo({top:0,behavior:'smooth'})}
+ $('slots').scrollLeft=x};
+$('bNo').onclick=()=>{const x=$('slots').scrollLeft;trying=null;hello();drawPet();$('slots').scrollLeft=x};
+$('bYes').onclick=()=>{const i=IT[trying],x=$('slots').scrollLeft;if(!i)return;if(i.c>wallet()){show('home');return}
+ S.spent+=i.c;S.own.push(i.id);S.on[i.s]=i.id;trying=null;keep();[660,830,990,1320].forEach((f,k)=>beep(f,.16,k*.09));draw();$('slots').scrollLeft=x;$('sayP').textContent='Спасибо! Мне очень нравится!';jump()};
+$('stage').onclick=()=>{jump();beep(740);beep(980,.1,.1);if(!trying)$('sayP').textContent=['Угу-угу!','Ты мой лучший друг!','Щекотно!','Люблю, когда ты читаешь!','А что будет в следующей карточке?'][Math.random()*5|0]};
+$('nm').oninput=()=>{S.name=$('nm').value.trim();keep()};$('nm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 /* ---------- карточки ---------- */
 let R=null;
 function begin(list){
@@ -212,6 +253,7 @@ $('bSyl').onclick=()=>{S.syl=!S.syl;keep();draw();if(R)$('card').innerHTML=paint
 $('quit').onclick=()=>{if(R&&R.i>0&&R.got)finish();else{R=null;show('home')}};
 $('start').onclick=()=>begin();$('fresh').onclick=()=>{if(mode==='min'){mode='';openMin()}else begin()};$('again').onclick=()=>begin(R.list);
 $('lev').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.level=+b.dataset.l;keep();draw();$('lev').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('toPet').onclick=$('owl').onclick=()=>{R=null;mode='';show('pet')};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b){R=null;mode='';show(b.dataset.v)}};
 /* ---------- минута ---------- */
 let mode='',M=null,tick=0;
@@ -230,6 +272,6 @@ function endMin(i,w){
  stopMin();$('mEnd').textContent='Дочитала до конца!';const old=S.mins.filter(m=>m.i===i).map(m=>m.w),best=old.length?Math.max(...old):0;S.mins.push({at:Date.now(),i,w});
  R={lvl:1,list:[],i:0,got:0,ask:new Set(),busy:true};give(6);show('play');$('say').innerHTML=star.repeat(3)+star.repeat(3);$('pr').style.width='50%';
  const q=TEXTS[i].slice(2);quiz(q[0],()=>quiz(q[1],()=>{const g=R.got;mode='min';$('rT').textContent='Минута прочитана!';$('rS').textContent=g;$('rW').textContent=w;$('rM').textContent=!best?'Прочитай этот рассказ ещё раз завтра и сравни.':w>best?`Новый рекорд! Было ${best}.`:`Твой рекорд здесь: ${best}. Завтра попробуем ещё.`;$('again').hidden=true;$('fresh').textContent='Другой рассказ';gift();R=null;show('res')}))}
-$('owl').innerHTML=art('sova','#ffcf33');show('home');
+show('home');
 navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 }</script></body></html>
