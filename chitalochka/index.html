@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(!/\/$|\.html$/.test(location.pathname))document.write('<base href="'+location.pathname+'/">')</script>
+<title>Читалочка</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#58b7ea">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Читалочка">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(n-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(n-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--bg:#58b7ea;--deep:#3c9fd6;--ink:#12304a;--pap:#fff;--soft:#d9effb;--btn:#c9342a;--star:#ffcf33;--pi:#12304a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14304a;--deep:#0e2438;--ink:#e9f5fd;--soft:#24486a}}
+*{box-sizing:border-box;min-width:0}
+body{min-height:100vh;min-height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Nunito,system-ui,sans-serif;font-weight:600;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:84px}
+h1,h2,p{margin:0;text-wrap:balance}h1{font-size:34px;line-height:1.05;font-weight:900}h2{font-size:25px;line-height:1.15;font-weight:900}
+button{font:inherit;color:inherit;border:0;background:var(--soft);border-radius:16px;min-height:48px;padding:8px 16px;cursor:pointer;font-weight:800}
+.go{background:var(--btn);color:#fff;font-size:22px;min-height:62px;width:100%;border-radius:20px;box-shadow:0 4px 0 #0003}
+.go:active{transform:translateY(3px);box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #12304a}
+[hidden]{display:none!important}
+main{max-width:620px;margin:auto;padding:14px 18px;display:grid;gap:16px;align-content:start}
+.pap{background:var(--pap);color:var(--pi);border-radius:24px;box-shadow:0 6px 0 #0002}
+.st{fill:var(--star);stroke:#12304a;stroke-width:2;stroke-linejoin:round;width:1.25em;height:1.25em;vertical-align:-.24em;flex:none}
+.art{display:block;width:100%;fill:none;stroke:#12304a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.art .s{fill:#fff}.art .k{fill:#12304a;stroke:none}.art .w{fill:#fff;stroke:none}.art .t{fill:var(--c,#58b7ea);opacity:.55;stroke:none}.art .d{fill:#12304a;opacity:.75;stroke:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cnt{font-size:24px;font-weight:900;display:flex;gap:6px;align-items:center;white-space:nowrap}
+#hero{position:relative;padding-top:112px;margin-top:4px}
+#hero .art{position:absolute;width:210px;left:50%;top:-34px;translate:-50% 0;--c:#ffcf33}
+#hero .pap{position:relative;padding:22px 20px 20px;display:grid;gap:14px;text-align:center}
+#hero .pap::before,#hero .pap::after{content:"";position:absolute;inset:0;background:#fff;border-radius:24px;z-index:-1;transform:rotate(2.4deg);box-shadow:0 4px 0 #0002}
+#hero .pap::after{transform:rotate(-2deg)}#hero{isolation:isolate}
+#goal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}#goal i{height:12px;border-radius:6px;background:#d9effb}#goal .on{background:#ffcf33;box-shadow:inset 0 0 0 2px #12304a}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.seg button{text-align:left;padding:10px 14px;line-height:1.15}.seg small{display:block;font-size:14px;font-weight:600}
+.seg [aria-pressed=true]{background:#fff;color:#12304a;box-shadow:inset 0 0 0 4px var(--star)}
+nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:190px;background:none;min-height:54px}nav [aria-current=page]{background:#fff;color:#12304a}
+</style>
+<main id="home">
+ <div class="top"><h1>Читалочка</h1><div class="cnt"><span class="nst">0</span><svg class="st"><use href="#s"/></svg></div></div>
+ <section id="hero"><div id="owl"></div><div class="pap"><h2 id="hi">Прочитаем 10 карточек?</h2><div id="goal"></div><p id="hi2"></p><button class="go" id="start">Читать!</button></div></section>
+ <div class="seg" id="lev" role="group" aria-label="Какие карточки"></div>
+ <button id="toMin" style="min-height:58px">Проверка на минуту, как в школе</button>
+</main>
+
+<style>
+#play{min-height:100dvh;grid-template-rows:auto 1fr auto;align-content:stretch;padding-bottom:18px}
+.bar{display:flex;align-items:center;gap:12px}.bar button{padding:6px 14px}
+.prog{flex:1;height:14px;border-radius:7px;background:var(--deep);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--star);border-radius:7px;transition:width .3s}
+#deck{position:relative;min-height:300px;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate}
+#deck>div{position:absolute;inset:0;margin:auto;height:min(100%,460px);display:grid;place-content:center;padding:26px 22px;text-align:center}
+.back{background:#fff repeating-linear-gradient(45deg,#d9effb 0 10px,#fff 10px 20px)!important;transform:rotate(2.5deg) scale(.97);z-index:-1}
+.back+.back{transform:rotate(-2.5deg) scale(.95)}
+#card{cursor:grab;font-size:clamp(30px,8.4vw,42px);line-height:1.45;font-weight:800;animation:pop .22s}
+#card.big{font-size:clamp(36px,10.4vw,54px)}
+@keyframes pop{from{transform:scale(.93)}}
+.a{color:#12304a}.b{color:#c9342a}
+.opts{display:grid;gap:10px;margin-top:20px}.opts button{background:#d9effb;color:#12304a;font-size:23px;min-height:58px}.opts .ok{background:#bdeac0}.opts .no{background:#ffd9d2}
+#ask{font-size:27px;line-height:1.25;place-content:center stretch!important;font-weight:900}
+.foot{display:grid;gap:10px;text-align:center}
+#say{min-height:1.4em;font-weight:900;font-size:21px;display:flex;justify-content:center;align-items:center;gap:4px}
+</style>
+<main id="play" hidden>
+ <div class="bar"><button id="quit">Закончить</button><div class="prog"><i id="pr"></i></div><div class="cnt"><span id="got">0</span><svg class="st"><use href="#s"/></svg></div></div>
+ <div id="deck"><div class="pap back"></div><div class="pap back"></div><div class="pap" id="card"></div><div class="pap" id="ask" hidden></div></div>
+ <div class="foot"><div id="say" role="status"></div><button class="go" id="did">Прочитала!</button><div class="bar" style="justify-content:center"><button id="bBig" aria-pressed="false">Крупнее</button><button id="bSyl" aria-pressed="false">По слогам</button></div></div>
+</main>
+
+<style>
+#res .pap{padding:24px 20px;display:grid;gap:14px;text-align:center}
+.big3{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big3 div{background:#d9effb;border-radius:18px;padding:12px 8px;line-height:1.15;font-size:16px}.big3 b{display:block;font-size:44px;line-height:1;font-weight:900}
+#gift{display:grid;gap:12px;justify-items:center}#gift>button.box{background:none;padding:0;width:170px;animation:shk 1.2s infinite}
+@keyframes shk{0%,60%,100%{rotate:0deg}70%,90%{rotate:-5deg}80%{rotate:5deg}}
+.stk{border-radius:22px;padding:8px;background:var(--c)}
+#gift .stk{width:min(240px,70vw)}
+.two{display:grid;gap:10px}
+</style>
+<main id="res" hidden><h1 id="rT"></h1><div class="pap"><div class="big3"><div><b id="rS"></b>звёздочек</div><div><b id="rW"></b>слов в минуту</div></div><p id="rM"></p><div id="gift"></div></div><div class="two"><button class="go" id="again">Прочитать эти же ещё раз</button><button id="fresh" style="min-height:56px">Новые карточки</button></div></main>
+
+<style>
+#texts{display:grid;gap:10px}#texts button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#fff;color:#12304a;min-height:62px;font-size:20px}#texts small{font-size:15px;white-space:nowrap}
+#clock{position:sticky;top:0;background:var(--bg);padding-block:10px;z-index:2;display:flex;gap:12px;align-items:center;font-size:26px;font-weight:900}
+#txt{padding:20px;font-size:25px;line-height:1.65;font-weight:700}#txt.pick span{cursor:pointer;border-radius:6px}#txt.pick span:hover{background:#ffe9a3}#mEnd.fix{position:sticky;bottom:12px}#mHint{position:sticky;top:0;background:var(--bg);z-index:2;font-weight:800}#mHint:not(:empty){padding-block:12px}#txt .last{background:#ffcf33}#txt .rd{background:#fff3c9}
+</style>
+<main id="min" hidden>
+ <div id="mList" style="display:grid;gap:14px"><h1>Чтение на минуту</h1><p>Выбери рассказ. Читай вслух, пока идёт минута, а потом покажи, где остановилась.</p><div id="texts"></div></div>
+ <div id="mRead" hidden style="display:grid;gap:12px"><h2 id="mT"></h2><div id="clock"><div class="prog"><i id="mP"></i></div><span id="mS">60</span></div><p id="mHint"></p><button class="go" id="mGo">Старт</button><div class="pap" id="txt" hidden></div><button class="go" id="mEnd" hidden>Дочитала до конца!</button><button id="mBack">Выбрать другой рассказ</button></div>
+</main>
+
+<style>
+#coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+#coll .stk{text-align:center;font-size:15px;line-height:1.15;color:#12304a;font-weight:800;padding-bottom:10px}
+#coll .lock{background:var(--deep);aspect-ratio:1/1.12;display:grid;place-items:center;font-size:44px;color:#fff8;border-radius:22px}
+</style>
+<main id="prize" hidden><div class="top"><h1>Мои наклейки</h1><div class="cnt"><span class="nst">0</span><svg class="st"><use href="#s"/></svg></div></div><p id="next"></p><div id="coll"></div></main>
+
+<style>
+.row{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;font-size:16px;margin-block:7px}
+.row i{display:block;background:#58b7ea;border-radius:8px;height:30px;min-width:46px;text-align:right;padding-right:8px;font:900 17px/30px Nunito,sans-serif;color:#12304a}
+.row .m{background:#ffcf33}
+#prog .pap{padding:18px 18px 16px;display:grid;gap:8px}#prog .pap p{font-size:17px}#prog .big3{text-align:center}
+</style>
+<main id="prog" hidden><h1>Успехи</h1><div class="pap"><div class="big3"><div><b id="pB"></b>лучший результат за минуту</div><div><b id="pC"></b><span id="pCt"></span></div></div></div><div class="pap"><h2>Карточки: слов в минуту</h2><div id="chart"></div></div><div class="pap"><h2>Проверка на минуту</h2><div id="mchart"></div></div>
+<div class="pap"><h2>Для родителей</h2><p>Пусть читает вслух, лучше 10 минут каждый день, чем час в выходной. Кнопка «Прочитать эти же ещё раз» особенно полезна: на второй раз слова уже знакомы, и ребёнок видит, что читает быстрее.</p><p>Скорость на карточках примерная, в неё входит и время на смахивание. С нормой из школы сравнивайте «Проверку на минуту».</p><p>Результаты хранятся только на этом телефоне.</p></div></main>
+
+<nav><button data-v="home">Читать</button><button data-v="prize">Наклейки</button><button data-v="prog">Успехи</button></nav>
+<svg width="0" height="0" style="position:absolute"><symbol id="s" viewBox="0 0 40 40"><path d="M20 3L25.3 14.2L37.6 15.8L28.6 24.3L30.9 36.5L20 30.6L9.1 36.5L11.4 24.3L2.4 15.8L14.7 14.2Z"/></symbol></svg>
+<script src="data.js"></script><script src="stickers.js"></script>
+<script>{
+const $=i=>document.getElementById(i),COST=20,COL=['#ffd6e0','#ffe9a3','#c9f0d0','#cfe8ff','#e6dbff','#ffdcc2'],ids=Object.keys(STICK).filter(x=>x!=='sova');
+let S={stars:0,open:0,level:1,big:false,syl:false,avg:{},days:{},mins:[],seen:{},cards:0};
+try{S={...S,...JSON.parse(localStorage.getItem('chitalochka')||'{}')}}catch{}
+const keep=()=>{try{localStorage.setItem('chitalochka',JSON.stringify(S))}catch{}};
+const key=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pl=(n,a,b,c)=>{const x=n%10,y=n%100;return x===1&&y!==11?a:x>1&&x<5&&(y<12||y>14)?b:c};
+const words=s=>s.split(/\s+/).filter(w=>/[а-яё]/i.test(w)).length;
+const art=(id,c)=>`<svg class="art" viewBox="0 0 400 400" style="--c:${c||'#58b7ea'}" aria-hidden="true">${STICK[id].s}</svg>`;
+const star='<svg class="st"><use href="#s"/></svg>';
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* деление на слоги: в каждом слоге одна гласная */
+const V=/[аеёиоуыэюя]/i;
+function syl(w){const c=[...w],v=c.map((x,i)=>V.test(x)?i:-1).filter(i=>i>=0),cut=[];
+ for(let k=0;k<v.length-1;k++){const a=v[k]+1,b=v[k+1];let p=a;const n=b-a;
+  if(n>1){let q=a;const nx=/[ьъ]/i.test(c[q+1]||'')?2:1;if(/й/i.test(c[q])||n-nx>0&&(/[рлмн]/i.test(c[q])||c[q].toLowerCase()===(c[q+1]||'').toLowerCase()||nx===2))p=q+nx}
+  cut.push(p)}
+ let o=[],s=0;for(const p of cut){o.push(w.slice(s,p));s=p}o.push(w.slice(s));return o}
+const paint=t=>{if(!S.syl)return`<div>${t}</div>`;let k=0;return'<div>'+t.split(' ').map(w=>{return syl(w).map(x=>`<span class="${k++%2?'b':'a'}">${x}</span>`).join('')}).join(' ')+'</div>'};
+let ac;const beep=(f,t=.12,d=0)=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.16,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch{}};
+const VIEWS=['home','play','res','min','prize','prog'];
+let lock=null;const awake=on=>{try{if(on)navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});else{lock?.release?.();lock=null}}catch{}};
+function show(v){VIEWS.forEach(x=>$(x).hidden=x!==v);document.querySelector('nav').hidden=v==='play';document.body.style.paddingBottom=v==='play'?0:'';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
+ if(v!=='min')stopMin();awake(v==='play'||v==='min');draw();scrollTo(0,0)}
+function draw(){
+ document.querySelectorAll('.nst').forEach(e=>e.textContent=S.stars);
+ const d=S.days[key()]||{n:0},n=Math.min(10,d.n);
+ $('goal').innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
+ $('hi').textContent=n===0?'Прочитаем 10 карточек?':n<10?`Ещё ${10-n}, и цель на сегодня готова`:'Цель на сегодня выполнена!';
+ let st=0;for(let t=new Date(),i=0;i<400;i++,t.setDate(t.getDate()-1)){if((S.days[key(t)]||{}).n>=10)st++;else if(i)break}
+ $('hi2').textContent=st>1?`Ты читаешь ${st} ${pl(st,'день','дня','дней')} подряд!`:n>=10?`Сегодня ты прочитала ${d.n} ${pl(d.n,'карточку','карточки','карточек')}.`:'Читай вслух, потом смахни карточку.';
+ $('lev').innerHTML=LEVELS.map(([l,a,b])=>`<button data-l="${l}" aria-pressed="${S.level===l}">${a}<small>${b}</small></button>`).join('');
+ const left=COST-S.stars%COST,due=Math.min(ids.length,S.stars/COST|0);
+ $('next').textContent=S.open>=ids.length?'Ты собрала все наклейки!':due>S.open?'':`До новой наклейки ${left} ${pl(left,'звёздочка','звёздочки','звёздочек')}.`;
+ if(!$('prize').hidden&&due>S.open&&S.open<ids.length){const b=document.createElement('button');b.className='go';b.textContent='Открыть подарок!';b.onclick=()=>{S.open++;keep();[660,830,990].forEach((f,k)=>beep(f,.18,k*.1));draw()};$('next').append(b)}
+ if(!$('prize').hidden)$('coll').innerHTML=ids.map((id,i)=>i<S.open?`<div class="stk" style="--c:${COL[i%6]}">${art(id,'#58b7ea')}${STICK[id].n}</div>`:'<div class="lock" aria-label="Ещё закрыта">?</div>').join('');
+ if(!$('prog').hidden){
+  const m=S.mins,best=m.length?Math.max(...m.map(x=>x.w)):0;$('pB').textContent=best||'–';$('pC').textContent=S.cards;$('pCt').textContent=pl(S.cards,'карточка прочитана','карточки прочитаны','карточек прочитано');
+  const dd=Object.entries(S.days).filter(([,x])=>x.t>5).sort(([a],[b])=>a<b?1:-1).slice(0,10).map(([k,x])=>[k,Math.round(x.w/x.t*60)]),mx=Math.max(60,...dd.map(x=>x[1]),best);
+  const lab=k=>{const[y,m,d]=k.split('-');return k===key()?'Сегодня':new Date(y,m-1,d).toLocaleDateString('ru',{day:'numeric',month:'short'})};
+  $('chart').innerHTML=dd.length?dd.map(([k,w])=>`<div class="row"><span>${lab(k)}</span><i style="width:${w/mx*100}%">${w}</i></div>`).join(''):'<p>Здесь появятся столбики после первых карточек.</p>';
+  $('mchart').innerHTML=m.length?m.slice(-10).reverse().map(x=>`<div class="row"><span>${lab(key(new Date(x.at)))}</span><i class="m" style="width:${x.w/mx*100}%">${x.w}</i></div>`).join(''):'<p>Пока ни одной проверки.</p>'}
+ $('bBig').setAttribute('aria-pressed',S.big);$('bSyl').setAttribute('aria-pressed',S.syl)}
+/* ---------- карточки ---------- */
+let R=null;
+function begin(list){
+ const all=CARDS[S.level];
+ if(!list){let q=(S.seen[S.level]||[]).filter(i=>i<all.length);if(q.length<10)q=[...q,...shuf([...all.keys()].filter(i=>!q.includes(i)))];list=q.slice(0,10);S.seen[S.level]=q.slice(10)}
+ const can=list.map((x,i)=>i).filter(i=>all[list[i]].length>1);
+ R={lvl:S.level,list,i:0,got:0,w:0,t:0,ask:new Set(shuf(can).slice(0,3)),prev:R&&R.list===list?R.wpm:0,busy:false};
+ $('say').textContent='';show('play');deal()}
+function deal(){
+ const c=CARDS[R.lvl][R.list[R.i]];$('ask').hidden=true;const k=$('card');k.hidden=false;k.style.cssText='';k.style.animation='none';k.offsetWidth;k.style.animation='';
+ k.className='pap'+(S.big?' big':'');k.innerHTML=paint(c[0]);$('did').hidden=false;
+ $('pr').style.width=R.i/R.list.length*100+'%';$('got').textContent=R.got;R.at=performance.now();R.dirty=false;R.busy=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&R)R.dirty=true});
+function done(dir=1){
+ if(!R||R.busy||$('card').hidden)return;const c=CARDS[R.lvl][R.list[R.i]],t=(performance.now()-R.at)/1000,w=words(c[0]),wpm=w/t*60,av=S.avg[R.lvl];
+ if(wpm>Math.max(260,(av||0)*2.6)){$('say').textContent='Ой, как быстро! Прочитай вслух.';$('card').style.cssText='transition:transform .2s';R.at=performance.now();return}
+ R.busy=true;let n=1;const ok=!R.dirty&&t<90;
+ if(R.lvl===4)n=2;
+ else if(ok){if(!av||wpm>=av*.88)n=2;if(av&&wpm>=av*1.12)n=3;S.avg[R.lvl]=av?av*.8+wpm*.2:wpm;R.w+=w;R.t+=t}
+ const d=S.days[key()]=S.days[key()]||{n:0,w:0,t:0};d.n++;S.cards++;if(ok&&R.lvl!==4){d.w+=w;d.t+=t}
+ give(n);$('say').innerHTML=star.repeat(n)+' '+['Молодец!','Отлично!','Быстрее, чем обычно!'][n-1];beep(520+n*110);if(n>1)beep(780+n*60,.14,.09);
+ const k=$('card');k.style.transition='transform .28s ease-in,opacity .28s';k.style.transform=`translateX(${dir*130}%) rotate(${dir*22}deg)`;k.style.opacity=0;
+ setTimeout(()=>{if(!R)return;if(R.ask.has(R.i))quiz(c.slice(1),next);else next()},300)}
+function give(n){R.got+=n;S.stars+=n;keep();$('got').textContent=R.got}
+function next(){if(!R)return;R.i++;if(R.i>=R.list.length)finish();else deal()}
+function quiz(q,cb,el=$('ask')){
+ const[t,ok,...no]=q;$('card').hidden=true;$('did').hidden=true;el.hidden=false;
+ el.innerHTML=`<div>${t}</div><div class="opts">${shuf([ok,...no]).map(o=>`<button>${o}</button>`).join('')}</div>`;let first=true;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(b.textContent===ok){el.querySelectorAll('button').forEach(x=>x.onclick=null);b.className='ok';if(first){give(1);$('say').innerHTML=star+' Верно!'}else $('say').textContent='Верно!';beep(880);beep(1100,.16,.1);setTimeout(cb,750)}
+  else{first=false;b.className='no';b.disabled=true;$('say').textContent='Не то. Попробуй ещё.';beep(240)}})}
+function finish(){
+ $('pr').style.width='100%';const wpm=R.t>1?Math.round(R.w/R.t*60):0;R.wpm=wpm;keep();
+ $('rT').textContent=R.i>=10?'Все карточки прочитаны!':'Хорошо поработали!';$('rS').textContent=R.got;$('rW').textContent=wpm||'–';
+ const p=R.prev;$('rM').textContent=p&&wpm>p?`В прошлый раз было ${p}. Теперь на ${wpm-p} быстрее!`:p?'Эти слова ты уже хорошо знаешь.':wpm?'Прочитай эти карточки ещё раз и посмотри, станет ли быстрее.':'Скороговорки читаем не на скорость, а чтобы было смешно.';
+ $('again').hidden=false;$('fresh').textContent='Новые карточки';gift();show('res')}
+function gift(){
+ const g=$('gift');if((S.stars/COST|0)>S.open&&S.open<ids.length){
+  g.innerHTML='<h2>Тебе подарок!</h2><button class="box" aria-label="Открыть подарок"><svg class="art" viewBox="0 0 200 190" style="stroke-width:5"><path fill="#ff8a7d" d="M28 84H172V178H28Z"/><path fill="#ffcf33" d="M88 84H112V178H88Z"/><path fill="#ff8a7d" d="M16 58H184V88H16Z"/><path fill="#ffcf33" d="M88 58H112V88H88Z"/><path fill="#ffcf33" d="M100 56C70 60 42 44 52 24C64 4 94 26 100 56C106 26 136 4 148 24C158 44 130 60 100 56Z"/></svg></button><p>Нажми на коробку</p>';
+  g.querySelector('.box').onclick=()=>{const i=S.open++,id=ids[i];keep();[660,830,990,1320].forEach((f,k)=>beep(f,.18,k*.1));
+   g.innerHTML=`<h2>Новая наклейка: ${STICK[id].n}!</h2><div class="stk" style="--c:${COL[i%6]}">${art(id,'#58b7ea')}</div>`;
+   if((S.stars/COST|0)>S.open&&S.open<ids.length){const b=document.createElement('button');b.textContent='Ещё один подарок!';b.onclick=gift;g.append(b)}}}
+ else if(S.open<ids.length){const l=COST-S.stars%COST;g.innerHTML=`<p>До новой наклейки ${l} ${pl(l,'звёздочка','звёздочки','звёздочек')}.</p>`}else g.innerHTML=''}
+/* смахивание */
+{let x0=null,dx=0;const k=$('card');
+ k.onpointerdown=e=>{if(R?.busy)return;x0=e.clientX;dx=0;k.setPointerCapture(e.pointerId);k.style.transition='none';k.style.animation='none'};
+ k.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;k.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+ k.onpointerup=k.onpointercancel=e=>{if(x0===null)return;x0=null;if(Math.abs(dx)>70&&e.type==='pointerup')done(Math.sign(dx));if(!R?.busy){k.style.transition='transform .2s';k.style.transform=''}}}
+$('did').onclick=()=>done();
+addEventListener('keydown',e=>{if(!$('play').hidden&&e.key==='ArrowRight')done()});
+$('bBig').onclick=()=>{S.big=!S.big;keep();draw();$('card').classList.toggle('big',S.big)};
+$('bSyl').onclick=()=>{S.syl=!S.syl;keep();draw();if(R)$('card').innerHTML=paint(CARDS[R.lvl][R.list[R.i]][0])};
+$('quit').onclick=()=>{if(R&&R.i>0&&R.got)finish();else{R=null;show('home')}};
+$('start').onclick=()=>begin();$('fresh').onclick=()=>{if(mode==='min'){mode='';openMin()}else begin()};$('again').onclick=()=>begin(R.list);
+$('lev').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.level=+b.dataset.l;keep();draw();$('lev').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b){R=null;mode='';show(b.dataset.v)}};
+/* ---------- минута ---------- */
+let mode='',M=null,tick=0;
+function stopMin(){clearInterval(tick);tick=0;M=null}
+function openMin(){mode='';$('mEnd').textContent='Дочитала до конца!';$('mEnd').className='go';show('min');$('mList').hidden=false;$('mRead').hidden=true;
+ $('texts').innerHTML=TEXTS.map((t,i)=>{const b=S.mins.filter(m=>m.i===i).map(m=>m.w);return`<button data-t="${i}">${t[0]}<small>${b.length?'Рекорд '+Math.max(...b):words(t[1])+' слов'}</small></button>`}).join('')}
+$('toMin').onclick=openMin;$('mBack').onclick=()=>{stopMin();openMin()};
+$('texts').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const i=+b.dataset.t;stopMin();M={i};$('mList').hidden=true;$('mRead').hidden=false;$('mT').textContent=TEXTS[i][0];$('mP').style.width='100%';$('mS').textContent=60;$('mHint').textContent='Нажми «Старт» и сразу читай вслух. Когда минута закончится, прозвенит звонок.';$('mGo').hidden=false;$('clock').hidden=false;$('txt').hidden=true;$('txt').className='pap';$('mEnd').hidden=true;$('mBack').hidden=false;scrollTo(0,0)};
+$('mGo').onclick=()=>{const m=M;$('mGo').hidden=$('mBack').hidden=document.querySelector('nav').hidden=true;$('mHint').textContent='';beep(660);
+ let k=0;$('txt').innerHTML=TEXTS[m.i][1].split(' ').map(w=>/[а-яё]/i.test(w)?`<span data-k="${++k}">${w}</span>`:w).join(' ');$('txt').hidden=false;$('mEnd').hidden=false;m.n=k;m.at=performance.now();
+ tick=setInterval(()=>{const l=60-(performance.now()-m.at)/1000;$('mS').textContent=Math.max(0,Math.ceil(l));$('mP').style.width=Math.max(0,l/60*100)+'%';if(l<=0){clearInterval(tick);[880,1100,880,1100].forEach((f,i)=>beep(f,.2,i*.2));$('mEnd').hidden=true;$('clock').hidden=true;$('txt').classList.add('pick');$('mHint').textContent='Стоп! Нажми на последнее слово, которое ты прочитала.'}},200)};
+$('txt').onclick=e=>{const s=e.target.closest('span');if(!s||!$('txt').classList.contains('pick'))return;const n=+s.dataset.k;$('txt').querySelectorAll('span').forEach(x=>x.className=+x.dataset.k<n?'rd':+x.dataset.k===n?'last':'');
+ $('mHint').textContent=`Прочитано слов: ${n}. Если всё верно, нажми «Готово».`;$('mEnd').textContent='Готово';$('mEnd').className='go fix';$('mEnd').hidden=false;M.pick=n};
+$('mEnd').onclick=()=>{const m=M;if(m.pick)endMin(m.i,m.pick);else{const t=(performance.now()-m.at)/1000;if(t<20){$('mHint').textContent='Так быстро? Прочитай рассказ до конца.';scrollTo(0,0);return}endMin(m.i,Math.round(m.n/t*60))}};
+function endMin(i,w){
+ stopMin();$('mEnd').textContent='Дочитала до конца!';const old=S.mins.filter(m=>m.i===i).map(m=>m.w),best=old.length?Math.max(...old):0;S.mins.push({at:Date.now(),i,w});
+ R={lvl:1,list:[],i:0,got:0,ask:new Set(),busy:true};give(6);show('play');$('say').innerHTML=star.repeat(3)+star.repeat(3);$('pr').style.width='50%';
+ const q=TEXTS[i].slice(2);quiz(q[0],()=>quiz(q[1],()=>{const g=R.got;mode='min';$('rT').textContent='Минута прочитана!';$('rS').textContent=g;$('rW').textContent=w;$('rM').textContent=!best?'Прочитай этот рассказ ещё раз завтра и сравни.':w>best?`Новый рекорд! Было ${best}.`:`Твой рекорд здесь: ${best}. Завтра попробуем ещё.`;$('again').hidden=true;$('fresh').textContent='Другой рассказ';gift();R=null;show('res')}))}
+$('owl').innerHTML=art('sova','#ffcf33');show('home');
+navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+}</script></body></html>
